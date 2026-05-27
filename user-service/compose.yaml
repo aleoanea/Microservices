@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: user-service-database_service
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: user_service_database
+      POSTGRES_USER: ntt
+      POSTGRES_PASSWORD: ntt
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
