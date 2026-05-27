@@ -28,10 +28,14 @@ public class TaskController {
      @GetMapping("/user/{id}")
      public ResponseEntity<List<TaskDto>> getTasksByUserId(@PathVariable Long id) {
          try {
-             restTemplate.getForEntity(
+
+             Boolean exists = restTemplate.getForEntity(
                      "http://localhost:8080/api/user/exists/" + id,
                      Boolean.class
-             );
+             ).getBody();
+                if (exists == null || !exists) {
+                    return ResponseEntity.notFound().build();
+                }
          } catch (HttpClientErrorException.NotFound e) {
              return ResponseEntity.notFound().build();
          }
@@ -48,7 +52,9 @@ public class TaskController {
                     entity,
                     Boolean.class
             );
-            System.out.println(response.getBody());
+            if(response.getBody() == null || !response.getBody()) {
+                return ResponseEntity.notFound().build();
+            }
         Long id = taskService.save(taskDto);
         return ResponseEntity.ok(id);
      }
